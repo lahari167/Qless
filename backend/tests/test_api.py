@@ -5,6 +5,7 @@ import uuid
 from fastapi.testclient import TestClient
 
 from app.config import get_settings
+from app.seed import reset_demo
 from tests.conftest import create_queue, join, make_client, register
 
 # ---------- auth ----------
@@ -367,3 +368,34 @@ class TestQueueLifecycle:
         spec = client.get("/api/openapi.json").json()
         assert "/api/counters/{counter_id}/call-next" in spec["paths"]
         assert "/api/public/queues/{slug}/join" in spec["paths"]
+
+
+class TestGuards:
+    def test_cannot_requeue_into_closed_queue(self, staff: TestClient):
+        q = create_queue(staff)
+        join(make_client(), q["public_slug"])
+        tok = staff.post(f"/api/counters/{q['counters'][0]['id']}/call-next").json()["token"]
+        staff.post(f"/api/tokens/{tok['id']}/transition", json={"action": "skip"})
+        staff.post(f"/api/queues/{q['id']}/status", json={"status": "closed"})
+        r = staff.post(f"/api/tokens/{tok['id']}/transition", json={"action": "requeue"})
+        assert r.json()["error"]["code"] == "queue_closed"
+
+    def test_busy_counter_cannot_be_deleted(self, staff: TestClient):
+        q = create_queue(staff)
+        cid = q["counters"][0]["id"]
+        join(make_client(), q["public_slug"])
+        staff.post(f"/api/counters/{cid}/call-next")
+        assert staff.delete(f"/api/counters/{cid}").json()["error"]["code"] == "counter_busy"
+
+    def test_demo_workspace_identity_and_team_are_read_only(self, client: TestClient, db):
+        reset_demo(db)
+        assert client.post("/api/auth/demo").status_code == 200
+        r = client.patch("/api/organization", json={"name": "Defaced"})
+        assert r.json()["error"]["code"] == "demo_read_only"
+        r = client.post(
+            "/api/organization/members",
+            json={"email": "x@example.com", "full_name": "X", "password": "long-password-1"},
+        )
+        assert r.json()["error"]["code"] == "demo_read_only"
+        # queue operations still work in the demo
+        assert client.get("/api/queues").status_code == 200

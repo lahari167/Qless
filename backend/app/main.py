@@ -21,7 +21,8 @@ writes must also send `X-Requested-With: queueless` (CSRF protection).
 
 **Errors.** Every error has the shape `{"error": {"code", "message", "details"}}`.
 
-**Rate limits.** Auth: 10/min/IP. Join: 6/min/IP. Public reads: 120/min/IP. Exceeding returns
+**Rate limits.** Auth: 10/min/IP. Join and cancel: 20/min/IP. Public reads: 600/min/IP.
+Exceeding returns
 `429 rate_limited` with `Retry-After`.
 """
 

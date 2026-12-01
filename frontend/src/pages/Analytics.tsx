@@ -171,11 +171,11 @@ export default function Analytics() {
                 <Panel title="By queue">
                   {q.isPending ? null : (
                     <div className="overflow-x-auto">
-                      <table className="w-full min-w-[460px] text-left text-sm">
+                      <table className="w-full sm:min-w-[460px] text-left text-sm">
                         <thead>
                           <tr className="border-b border-line text-[12px] text-ink-3">
                             <th className="px-4 py-2 font-medium">Queue</th>
-                            <th className="w-28 px-2 py-2 font-medium"><span className="sr-only">Share</span></th>
+                            <th className="w-28 px-2 py-2 font-medium max-sm:hidden"><span className="sr-only">Share</span></th>
                             <th className="px-2 py-2 text-right font-medium">Joined</th>
                             <th className="px-2 py-2 text-right font-medium">Avg. wait</th>
                             <th className="px-4 py-2 text-right font-medium">Avg. service</th>
@@ -185,7 +185,7 @@ export default function Analytics() {
                           {data!.queues.map((x) => (
                             <tr key={x.queue_id}>
                               <td className="px-4 py-2.5 font-medium">{x.name}</td>
-                              <td className="px-2 py-2.5"><ShareBar value={x.joined} max={maxQueue} /></td>
+                              <td className="px-2 py-2.5 max-sm:hidden"><ShareBar value={x.joined} max={maxQueue} /></td>
                               <td className="px-2 py-2.5 text-right font-mono tabular">{x.joined.toLocaleString()}</td>
                               <td className="px-2 py-2.5 text-right font-mono tabular text-ink-2">{formatDuration(x.avg_wait_seconds)}</td>
                               <td className="px-4 py-2.5 text-right font-mono tabular text-ink-2">{formatDuration(x.avg_service_seconds)}</td>
@@ -199,11 +199,11 @@ export default function Analytics() {
                 <Panel title="By counter">
                   {q.isPending ? null : (
                     <div className="overflow-x-auto">
-                      <table className="w-full min-w-[460px] text-left text-sm">
+                      <table className="w-full sm:min-w-[460px] text-left text-sm">
                         <thead>
                           <tr className="border-b border-line text-[12px] text-ink-3">
                             <th className="px-4 py-2 font-medium">Counter</th>
-                            <th className="w-28 px-2 py-2 font-medium"><span className="sr-only">Share</span></th>
+                            <th className="w-28 px-2 py-2 font-medium max-sm:hidden"><span className="sr-only">Share</span></th>
                             <th className="px-2 py-2 text-right font-medium">Served</th>
                             <th className="px-4 py-2 text-right font-medium">Avg. service</th>
                           </tr>
@@ -215,7 +215,7 @@ export default function Analytics() {
                                 <span className="font-medium">{x.name}</span>
                                 <span className="block text-[12px] text-ink-3">{x.queue_name}</span>
                               </td>
-                              <td className="px-2 py-2.5"><ShareBar value={x.completed} max={maxCounter} /></td>
+                              <td className="px-2 py-2.5 max-sm:hidden"><ShareBar value={x.completed} max={maxCounter} /></td>
                               <td className="px-2 py-2.5 text-right font-mono tabular">{x.completed.toLocaleString()}</td>
                               <td className="px-4 py-2.5 text-right font-mono tabular text-ink-2">{formatDuration(x.avg_service_seconds)}</td>
                             </tr>

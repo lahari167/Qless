@@ -4,7 +4,7 @@ from fastapi import APIRouter, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 
-from app.deps import AdminOrg, CurrentUser, DbSession, Org, OwnerOrg
+from app.deps import AdminOrg, CurrentUser, DbSession, Org, OwnerOrg, forbid_demo
 from app.errors import AppError, conflict, forbidden, not_found
 from app.models import Counter, Membership, Organization, Queue, Token, TokenEvent, User
 from app.schemas import (
@@ -51,6 +51,7 @@ def get_organization(ctx: Org) -> Organization:
 
 @router.patch("", response_model=OrganizationOut)
 def update_organization(body: OrgUpdate, ctx: OwnerOrg, db: DbSession) -> Organization:
+    forbid_demo(ctx)
     org = db.get(Organization, ctx.org_id)
     assert org is not None
     for field, value in body.model_dump(exclude_unset=True, exclude_none=True).items():
@@ -85,6 +86,7 @@ def list_members(ctx: Org, db: DbSession) -> list[MemberOut]:
 @router.post("/members", response_model=MemberOut, status_code=status.HTTP_201_CREATED)
 def add_member(body: MemberCreate, ctx: AdminOrg, db: DbSession) -> MemberOut:
     """Create a staff account inside this organization with an initial password."""
+    forbid_demo(ctx)
     if body.role == "admin" and not ctx.has_role("owner"):
         raise forbidden("Only the owner can add admins.")
     email = body.email.lower()
@@ -114,6 +116,7 @@ def _get_member(db: DbSession, member_id: uuid.UUID, org_id: uuid.UUID) -> tuple
 def update_member(
     member_id: uuid.UUID, body: MemberUpdate, ctx: OwnerOrg, db: DbSession
 ) -> MemberOut:
+    forbid_demo(ctx)
     m, u = _get_member(db, member_id, ctx.org_id)
     if m.role == "owner":
         raise AppError(409, "owner_immutable", "The owner's role cannot be changed.")
@@ -124,6 +127,7 @@ def update_member(
 
 @router.delete("/members/{member_id}", status_code=status.HTTP_204_NO_CONTENT)
 def remove_member(member_id: uuid.UUID, ctx: AdminOrg, db: DbSession) -> None:
+    forbid_demo(ctx)
     m, _ = _get_member(db, member_id, ctx.org_id)
     if m.role == "owner":
         raise AppError(409, "owner_immutable", "The owner cannot be removed.")

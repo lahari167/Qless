@@ -42,15 +42,15 @@ export default function Queues() {
           />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] text-left text-sm">
+            <table className="w-full md:min-w-[720px] text-left text-sm">
               <thead>
                 <tr className="border-b border-line text-[12px] text-ink-3">
                   <th className="px-4 py-2 font-medium">Queue</th>
                   <th className="px-4 py-2 font-medium">Status</th>
                   <th className="px-4 py-2 text-right font-medium">Waiting</th>
-                  <th className="px-4 py-2 text-right font-medium">Counters</th>
-                  <th className="px-4 py-2 text-right font-medium">Avg. service</th>
-                  <th className="px-4 py-2 font-medium">Public link</th>
+                  <th className="px-4 py-2 text-right font-medium max-md:hidden">Counters</th>
+                  <th className="px-4 py-2 text-right font-medium max-md:hidden">Avg. service</th>
+                  <th className="px-4 py-2 font-medium max-md:hidden">Public link</th>
                   <th className="px-4 py-2"><span className="sr-only">Actions</span></th>
                 </tr>
               </thead>
@@ -63,14 +63,14 @@ export default function Queues() {
                     </td>
                     <td className="px-4 py-3"><QueueStatusLabel status={q.status} /></td>
                     <td className="px-4 py-3 text-right font-mono tabular">{q.stats?.waiting ?? 0}</td>
-                    <td className="px-4 py-3 text-right font-mono tabular text-ink-2">
+                    <td className="px-4 py-3 text-right font-mono tabular text-ink-2 max-md:hidden">
                       {q.counters.filter((c) => c.is_active).length}
                       {q.counters.some((c) => !c.is_active) && <span className="text-ink-3">/{q.counters.length}</span>}
                     </td>
-                    <td className="px-4 py-3 text-right font-mono tabular text-ink-2" title={`Configured ${q.default_service_minutes} min; measured blend shown`}>
+                    <td className="px-4 py-3 text-right font-mono tabular text-ink-2 max-md:hidden" title={`Configured ${q.default_service_minutes} min; measured blend shown`}>
                       {formatDuration(q.stats?.avg_service_seconds)}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 max-md:hidden">
                       <div className="flex items-center gap-1">
                         <CopyButton text={publicQueueUrl(q.public_slug)} label="Copy" />
                         <Button size="sm" variant="ghost" icon={<QrCode className="size-3.5" />} onClick={() => setSharing(q)} aria-label={`QR code for ${q.name}`}>
@@ -81,11 +81,11 @@ export default function Queues() {
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-1">
                         {manage && (
-                          <Button size="sm" variant="ghost" onClick={() => setEditing(q)} icon={<Settings2 className="size-3.5" />} aria-label={`Edit ${q.name}`}>
+                          <Button size="sm" variant="ghost" className="max-sm:hidden" onClick={() => setEditing(q)} icon={<Settings2 className="size-3.5" />} aria-label={`Edit ${q.name}`}>
                             Edit
                           </Button>
                         )}
-                        <LinkButton to={`/app/queues/${q.id}`} size="sm">Control room</LinkButton>
+                        <LinkButton to={`/app/queues/${q.id}`} size="sm" aria-label={`Open ${q.name} control room`}>Open</LinkButton>
                       </div>
                     </td>
                   </tr>

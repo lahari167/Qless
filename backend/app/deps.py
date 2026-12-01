@@ -113,5 +113,11 @@ def require_role(minimum: str) -> Callable[[OrgContext], OrgContext]:
     return checker
 
 
+def forbid_demo(ctx: OrgContext) -> None:
+    """The demo workspace is shared by every visitor: its team and identity are read-only."""
+    if ctx.organization.is_demo:
+        raise AppError(403, "demo_read_only", "This can't be changed in the shared demo workspace.")
+
+
 AdminOrg = Annotated[OrgContext, Depends(require_role("admin"))]
 OwnerOrg = Annotated[OrgContext, Depends(require_role("owner"))]

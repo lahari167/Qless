@@ -261,7 +261,14 @@ def update_counter(
 
 @router.delete("/counters/{counter_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_counter(counter_id: uuid.UUID, ctx: AdminOrg, db: DbSession) -> None:
-    counter = _get_counter(db, counter_id, ctx.org_id)
+    # Lock the row so a concurrent call-next cannot assign a token while we delete.
+    counter = db.scalar(
+        select(Counter)
+        .where(Counter.id == counter_id, Counter.organization_id == ctx.org_id)
+        .with_for_update()
+    )
+    if counter is None:
+        raise not_found("Counter")
     busy = db.scalar(
         select(Token.code).where(
             Token.counter_id == counter.id, Token.status.in_(("called", "serving"))

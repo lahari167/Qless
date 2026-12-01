@@ -33,7 +33,7 @@ function elapsed(from: string | null, now: number) {
   return formatDuration((now - new Date(from).getTime()) / 1000, { short: true })
 }
 
-function CounterCard({ counter, actions, now, queueClosed }: { counter: CounterT; actions: ReturnType<typeof useQueueActions>; now: number; queueClosed: boolean }) {
+function CounterCard({ counter, actions, now, queueClosed, onCancel }: { counter: CounterT; actions: ReturnType<typeof useQueueActions>; now: number; queueClosed: boolean; onCancel: (t: StaffToken) => void }) {
   const t = counter.current_token
   const pendingCall = actions.callNext.isPending && actions.callNext.variables === counter.id
   const pendingTransition = (a: string) =>
@@ -58,6 +58,11 @@ function CounterCard({ counter, actions, now, queueClosed }: { counter: CounterT
         )}
       </div>
       <div className="flex flex-wrap items-center gap-2">
+        {t && (
+          <Button size="sm" variant="danger-ghost" onClick={() => onCancel(t)} aria-label={`Cancel ${t.code}`}>
+            Cancel
+          </Button>
+        )}
         {t?.status === 'called' && (
           <>
             <Button size="sm" variant="ghost" loading={pendingTransition('skip')} onClick={() => actions.transition.mutate({ tokenId: t.id, action: 'skip' })}>
@@ -238,7 +243,7 @@ export default function QueueControl() {
           ) : (
             <ul className="divide-y divide-line">
               {queue.counters.map((c) => (
-                <CounterCard key={c.id} counter={c} actions={actions} now={now} queueClosed={closed} />
+                <CounterCard key={c.id} counter={c} actions={actions} now={now} queueClosed={closed} onCancel={setCancelTarget} />
               ))}
             </ul>
           )}
@@ -265,7 +270,7 @@ export default function QueueControl() {
                 {waiting.map((t) => (
                   <tr key={t.id} className={clsx('group', t.position === 1 && 'bg-accent-wash/60')}>
                     <td className="px-4 py-2.5 text-right font-mono text-[12px] tabular text-ink-3">{t.position}</td>
-                    <td className="px-2 py-2.5 font-mono font-medium tabular">{t.code}</td>
+                    <td className="whitespace-nowrap px-2 py-2.5 font-mono font-medium tabular">{t.code}</td>
                     <td className="max-w-[160px] truncate px-2 py-2.5 text-ink-2">{t.customer_name ?? <span className="text-ink-3">—</span>}</td>
                     <td className="px-2 py-2.5 text-right font-mono text-[13px] tabular text-ink-2" title={`Joined ${timeOfDay(t.created_at)}`}>
                       {formatDuration((now - new Date(t.created_at).getTime()) / 1000, { short: true })}
@@ -288,13 +293,13 @@ export default function QueueControl() {
           <EmptyState title="No finished tokens yet" body="Completed, skipped and cancelled tokens show here so you can undo a mistaken no-show." />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[520px] text-left text-sm">
+            <table className="w-full sm:min-w-[520px] text-left text-sm">
               <tbody className="divide-y divide-line">
                 {recent.map((t) => (
                   <tr key={t.id}>
                     <td className="w-24 px-4 py-2.5 font-mono font-medium tabular">{t.code}</td>
                     <td className="px-2 py-2.5"><TokenStatusLabel status={t.status} /></td>
-                    <td className="px-2 py-2.5 text-ink-2">{t.customer_name ?? '—'}</td>
+                    <td className="px-2 py-2.5 text-ink-2 max-sm:hidden">{t.customer_name ?? '—'}</td>
                     <td className="px-2 py-2.5 text-[13px] text-ink-3">
                       {t.finished_at ? relativeTime(t.finished_at, now) : ''}
                       {t.cancel_reason === 'customer' && ' · by customer'}

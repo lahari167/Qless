@@ -62,7 +62,7 @@ function OrganizationForm({ org, editable }: { org: Organization; editable: bool
           <Button type="submit" variant="primary" disabled={!dirty} loading={save.isPending}>Save changes</Button>
         </div>
       ) : (
-        <p className="text-[13px] text-ink-3">Only the owner can change organization details.</p>
+        <p className="text-[13px] text-ink-3">{org.is_demo ? 'The shared demo workspace is read-only here.' : 'Only the owner can change organization details.'}</p>
       )}
     </form>
   )
@@ -123,7 +123,7 @@ function AddMemberDialog({ open, onClose, allowAdmin }: { open: boolean; onClose
   )
 }
 
-function Team({ role }: { role: Role }) {
+function Team({ role, readOnly }: { role: Role; readOnly: boolean }) {
   const qc = useQueryClient()
   const [adding, setAdding] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -139,8 +139,8 @@ function Team({ role }: { role: Role }) {
     onSuccess: () => qc.invalidateQueries({ queryKey: ['members'] }),
     onError: onErr,
   })
-  const isOwner = role === 'owner'
-  const manage = canManage(role)
+  const isOwner = role === 'owner' && !readOnly
+  const manage = canManage(role) && !readOnly
 
   return (
     <div>
@@ -157,7 +157,7 @@ function Team({ role }: { role: Role }) {
               const canRemove = manage && m.role !== 'owner' && !m.is_you && (isOwner || m.role === 'staff')
               return (
                 <li key={m.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-48">
                     <p className="truncate text-sm font-medium">
                       {m.full_name}
                       {m.is_you && <span className="ml-1.5 font-normal text-ink-3">(you)</span>}
@@ -206,7 +206,7 @@ export default function SettingsPage() {
       <PageHeader title="Settings" description="Organization details, team access and your account." />
       <div className="rounded-panel border border-line bg-surface px-5 py-8 sm:px-8">
         <Section title="Organization" description="Shown to customers on the join page. The time zone sets when daily token numbers reset.">
-          <OrganizationForm org={session.organization} editable={session.role === 'owner'} />
+          <OrganizationForm org={session.organization} editable={session.role === 'owner' && !session.organization.is_demo} />
         </Section>
         <Section
           title="Team"
@@ -217,7 +217,7 @@ export default function SettingsPage() {
             </>
           }
         >
-          <Team role={session.role} />
+          <Team role={session.role} readOnly={session.organization.is_demo} />
         </Section>
         <Section title="Your account" description="Signed in with a secure, HttpOnly session cookie.">
           <dl className="grid max-w-md grid-cols-[100px_1fr] gap-y-2 text-[13px]">

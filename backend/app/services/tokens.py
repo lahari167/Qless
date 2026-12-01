@@ -257,6 +257,11 @@ def apply_transition(
     if token.status not in sources:
         raise invalid_transition(token, action)
 
+    if action == "requeue":
+        queue_status = db.scalar(select(Queue.status).where(Queue.id == token.queue_id))
+        if queue_status == "closed":
+            raise conflict("queue_closed", "Open the queue before returning tokens to it.")
+
     previous = token.status
     now = datetime.now(UTC)
     token.status = target

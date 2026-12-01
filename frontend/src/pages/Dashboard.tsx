@@ -121,13 +121,13 @@ export default function Dashboard() {
             />
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] text-left text-sm">
+              <table className="w-full sm:min-w-[560px] text-left text-sm">
                 <thead>
                   <tr className="border-b border-line text-[12px] text-ink-3">
                     <th className="px-4 py-2 font-medium">Queue</th>
                     <th className="px-4 py-2 text-right font-medium">Waiting</th>
-                    <th className="px-4 py-2 text-right font-medium">Counters busy</th>
-                    <th className="px-4 py-2 text-right font-medium">Wait if joining now</th>
+                    <th className="px-4 py-2 text-right font-medium max-sm:hidden">Counters busy</th>
+                    <th className="px-4 py-2 text-right font-medium"><span className="max-sm:hidden">Wait if joining now</span><span className="sm:hidden">Wait</span></th>
                     <th className="w-10 px-2 py-2"><span className="sr-only">Open</span></th>
                   </tr>
                 </thead>
@@ -141,10 +141,10 @@ export default function Dashboard() {
                           <div className="mt-0.5"><QueueStatusLabel status={q.status} /></div>
                         </td>
                         <td className="px-4 py-3 text-right font-mono tabular">{q.stats?.waiting ?? 0}</td>
-                        <td className="px-4 py-3 text-right font-mono tabular text-ink-2">
+                        <td className="px-4 py-3 text-right font-mono tabular text-ink-2 max-sm:hidden">
                           {active.filter((c) => c.current_token).length}/{active.length}
                         </td>
-                        <td className="px-4 py-3 text-right font-mono tabular text-ink-2">
+                        <td className="whitespace-nowrap px-4 py-3 text-right font-mono tabular text-ink-2">
                           {q.status === 'open' ? formatDuration(q.stats?.estimated_wait_seconds) : '—'}
                         </td>
                         <td className="px-2 py-3 text-right">

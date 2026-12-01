@@ -2,7 +2,8 @@ name: queueless
 
 # Local development stack: Postgres + API + web.
 #   docker compose up --build
-# Web: http://localhost:5173   API: http://localhost:8000/docs
+# Web: http://localhost:5173   API: http://localhost:8000/api/docs
+# If those ports are taken: API_PORT=8010 WEB_PORT=5180 docker compose up --build
 services:
   db:
     image: postgres:16-alpine
@@ -27,12 +28,12 @@ services:
       DATABASE_URL: postgresql+psycopg://queueless:queueless@db:5432/queueless
       JWT_SECRET: local-dev-only-change-me-0123456789abcdef
       ENVIRONMENT: development
-      CORS_ORIGINS: http://localhost:5173
+      CORS_ORIGINS: http://localhost:${WEB_PORT:-5173}
       DEMO_PASSWORD: demo-queueless-2026
     command: >
       sh -c "alembic upgrade head && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"
     ports:
-      - "8000:8000"
+      - "${API_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -42,7 +43,7 @@ services:
     environment:
       API_PROXY_TARGET: http://api:8000
     ports:
-      - "5173:5173"
+      - "${WEB_PORT:-5173}:5173"
     depends_on:
       - api
 

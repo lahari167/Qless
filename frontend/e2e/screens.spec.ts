@@ -67,7 +67,7 @@ for (const [vp, size] of Object.entries(VIEWPORTS)) {
       await expect(page.getByRole('cell', { name: /General consultation/ }).first()).toBeVisible()
       await shot(page, '04-queues', vp)
 
-      await page.getByRole('link', { name: 'Control room' }).first().click()
+      await page.getByRole('link', { name: /control room/ }).first().click()
       await expect(page.getByText('Wait if joining now')).toBeVisible()
       await shot(page, '05-control-room', vp)
 
