@@ -17,6 +17,13 @@ const QUEUE_SUGGESTIONS: Record<OrgKind, { name: string; minutes: number; prefix
   other: { name: 'Front desk', minutes: 5, prefix: 'A' },
 }
 
+const FIELD_LABEL: Record<string, string> = {
+  name: 'Name',
+  timezone: 'Time zone (step 1)',
+  token_prefix: 'Token prefix',
+  default_service_minutes: 'Avg. minutes',
+}
+
 function timezones(): string[] {
   const intl = Intl as unknown as { supportedValuesOf?: (k: string) => string[] }
   return intl.supportedValuesOf?.('timeZone') ?? ['UTC']
@@ -128,7 +135,16 @@ export default function Onboarding() {
               <h1 className="mt-1 text-xl font-semibold tracking-[-0.01em]">Create your first queue</h1>
               <p className="mt-1 text-[13px] text-ink-2">You can add more queues and counters later. Empty fields use the suggestion shown.</p>
               <form className="mt-7 flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); create.mutate() }}>
-                {create.isError && !orgExists && <Alert>{(create.error as Error).message}</Alert>}
+                {create.isError && !orgExists && (
+                  <Alert>
+                    {(create.error as Error).message}
+                    {Object.entries(fields).map(([field, message]) => (
+                      <span key={field} className="block">
+                        {FIELD_LABEL[field] ?? field}: {message}
+                      </span>
+                    ))}
+                  </Alert>
+                )}
                 {orgExists && (
                   <Alert tone="warn">
                     Your organization already exists.{' '}

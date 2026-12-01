@@ -2,6 +2,7 @@
 
 import uuid
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.config import get_settings
@@ -399,3 +400,12 @@ class TestGuards:
         assert r.json()["error"]["code"] == "demo_read_only"
         # queue operations still work in the demo
         assert client.get("/api/queues").status_code == 200
+
+
+@pytest.mark.parametrize("tz", ["Asia/Calcutta", "Asia/Kolkata", "Europe/Kiev", "Asia/Saigon"])
+def test_browser_legacy_time_zone_names_are_accepted(client: TestClient, tz: str):
+    register(client, org=None)
+    r = client.post("/api/organization", json={"name": "Zone Org", "timezone": tz})
+    assert r.status_code == 201, r.text
+    # analytics runs `AT TIME ZONE` in Postgres, so the database must know the name too
+    assert client.get("/api/analytics?days=1").status_code == 200
