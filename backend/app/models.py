@@ -207,7 +207,10 @@ class TokenEvent(Base):
     """Append-only audit trail of every token state transition."""
 
     __tablename__ = "token_events"
-    __table_args__ = (Index("ix_token_events_token", "token_id"),)
+    __table_args__ = (
+        Index("ix_token_events_token", "token_id"),
+        Index("ix_token_events_org_created", "organization_id", "created_at"),
+    )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     token_id: Mapped[uuid.UUID] = mapped_column(

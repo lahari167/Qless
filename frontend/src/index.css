@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --color-canvas: #fafaf9;
+  --color-surface: #ffffff;
+  --color-subtle: #f4f4f2;
+  --color-line: #e7e6e3;
+  --color-line-strong: #d6d4cf;
+  --color-ink: #111111;
+  --color-ink-2: #52524e;
+  --color-ink-3: #6b6a64;
+
+  --color-accent: #0f766e;
+  --color-accent-ink: #0b5d57;
+  --color-accent-wash: #e6f2f0;
+  --color-accent-line: #b8dbd6;
+
+  --color-warn: #a14b06;
+  --color-warn-wash: #fbf3e6;
+  --color-danger: #b91c1c;
+  --color-danger-wash: #fbebeb;
+
+  --radius-control: 6px;
+  --radius-panel: 8px;
+
+  --shadow-overlay: 0 8px 24px -8px rgb(0 0 0 / 0.12), 0 2px 4px rgb(0 0 0 / 0.04);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 14px;
+    line-height: 20px;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: var(--color-accent-wash);
+    color: var(--color-accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  input,
+  select,
+  textarea {
+    caret-color: var(--color-accent);
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  dialog::backdrop {
+    background: rgb(17 17 17 / 0.32);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes called-in {
+  from {
+    transform: scale(0.96);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes skeleton {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-called {
+  animation: called-in 320ms var(--ease-out-expo) both;
+}
+.animate-skeleton {
+  animation: skeleton 1.4s ease-in-out infinite;
+}
+.animate-live {
+  animation: live-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-called,
+  .animate-skeleton,
+  .animate-live {
+    animation: none;
+  }
+}

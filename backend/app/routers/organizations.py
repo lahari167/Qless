@@ -147,7 +147,7 @@ def recent_activity(
         .outerjoin(Counter, Counter.id == TokenEvent.counter_id)
         .outerjoin(User, User.id == TokenEvent.actor_user_id)
         .where(TokenEvent.organization_id == ctx.org_id)
-        .order_by(TokenEvent.id.desc())
+        .order_by(TokenEvent.created_at.desc(), TokenEvent.id.desc())
         .limit(limit)
     ).all()
     return [

@@ -76,6 +76,29 @@ QUEUES = [
     ),
 ]
 
+FIRST_NAMES = [
+    "Maya",
+    "Arjun",
+    "Sofia",
+    "Liam",
+    "Aisha",
+    "Noah",
+    "Chen",
+    "Grace",
+    "Omar",
+    "Ella",
+    "Ravi",
+    "Hannah",
+    "Diego",
+    "Zara",
+    "Tom",
+    "Leila",
+    "Ben",
+    "Ana",
+    "Kofi",
+    "Ruth",
+]
+
 # Relative arrival intensity per local hour (clinic open 08:00-18:00).
 HOUR_WEIGHTS = {
     8: 1.4,
@@ -133,7 +156,11 @@ def _simulate(
             "service_date": day,
             "number": i,
             "code": f"{spec.prefix}-{i:03d}",
-            "customer_name": None,
+            "customer_name": (
+                f"{rng.choice(FIRST_NAMES)} {rng.choice('ABCDEFGHJKLMNPRSTW')}."
+                if rng.random() < 0.7
+                else None
+            ),
             "secret_hash": hash_token_secret(new_token_secret()),
             "created_at": arrived.astimezone(UTC),
             "counter_id": None,
@@ -256,7 +283,9 @@ def reset_demo(db: Session, seed: int = 2026) -> Organization:
             if day == today:
                 # Anchor today's live state to a busy mid-morning moment, then shift it so that
                 # moment is "now". The demo always shows a working queue, whatever the hour.
-                sim_now = datetime.combine(day, LIVE_MOMENT, tzinfo=tz)
+                # During opening hours the real clock is used as-is.
+                in_hours = time(9) <= now.time() <= time(17, 30)
+                sim_now = now if in_hours else datetime.combine(day, LIVE_MOMENT, tzinfo=tz)
                 rows = _simulate(rng, spec, queue, counters, day, tz, sim_now)
                 shift = now - sim_now
                 for r in rows:
