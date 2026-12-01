@@ -15,7 +15,7 @@ Living log of implementation progress. Updated at the end of each phase.
 
 ## Key decisions
 
-- **Monorepo**: `backend/` (FastAPI) and `frontend/` (Vite + React). Each deploys as its own Vercel project; the frontend rewrites `/api/*` to the backend so auth cookies stay first-party.
+- **Monorepo**: `backend/` (FastAPI) and `frontend/` (Vite + React) deploy as services in one Vercel project. The project routes `/api/*` to the backend and other paths to the frontend so auth cookies stay first-party.
 - **Auth**: Argon2id password hashing, HS256 JWT in an `HttpOnly; SameSite=Lax` cookie, plus a required `X-Requested-With` header on unsafe methods as CSRF defence. `Authorization: Bearer` is also accepted for API clients.
 - **Concurrency**: queue row `SELECT … FOR UPDATE` serialises token numbering; `FOR UPDATE SKIP LOCKED` lets counters pull distinct FIFO tokens in parallel; a partial unique index guarantees one active token per counter.
 - **Live updates**: adaptive polling (fast when your turn is near, slow when the tab is hidden, backoff on errors). No WebSockets or workers.
@@ -39,6 +39,5 @@ Living log of implementation progress. Updated at the end of each phase.
 
 ## Not done
 
-- Deployment to Neon/Vercel (needs the owner's accounts; set the API URL in `frontend/vercel.json`).
-- Nothing pushed; no git remote configured (another person will push).
+- Deployment to Neon/Vercel (needs the owner's accounts and project environment variables).
 - See "Known limitations" in README.md.

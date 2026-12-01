@@ -40,7 +40,7 @@ More captures for mobile, tablet and desktop are in [`docs/screenshots`](docs/sc
 | Database | PostgreSQL (Neon in production, Docker Postgres 16 locally) |
 | Auth | Argon2id password hashing, HS256 JWT in an HttpOnly cookie |
 | Tests | pytest, Playwright |
-| Hosting | Two Vercel projects: static frontend and Python serverless API |
+| Hosting | One Vercel project with Vite frontend and FastAPI backend services |
 
 ## Architecture
 
@@ -262,7 +262,8 @@ Nothing here has been deployed yet. These steps use free tiers; check current pl
    DATABASE_URL="postgresql://…direct…?sslmode=require" uv run alembic upgrade head
    DATABASE_URL="postgresql://…direct…?sslmode=require" uv run python -m app.seed   # optional demo
    ```
-3. **API project.** Import the repository in Vercel with root directory `backend`. Set:
+3. **Vercel project.** Import the repository once with the repository root as the project root. The root [`vercel.json`](vercel.json) defines the `frontend` and `backend` services and routes `/api/*` to FastAPI; all other paths go to the Vite frontend. No API URL or service binding is needed because the browser calls the same-origin `/api` path.
+   Set these project environment variables for the backend service:
    | Variable | Value |
    |---|---|
    | `DATABASE_URL` | Neon **pooled** string |
@@ -271,9 +272,8 @@ Nothing here has been deployed yet. These steps use free tiers; check current pl
    | `DB_USE_NULL_POOL` | `true` |
    | `TRUST_PROXY_HEADERS` | `true` |
    | `DEMO_PASSWORD` | a long random value |
-4. **Frontend project.** In [`frontend/vercel.json`](frontend/vercel.json), replace `https://YOUR-QUEUELESS-API.vercel.app` with the API project's URL. Import the repository again with root directory `frontend`.
-5. Check `/api/health` on the frontend domain, then open the demo.
-6. After deploying, confirm that the API sees real client IPs through the rewrite (see limitations).
+4. Check `/api/health` on the project domain, then open the demo.
+5. After deploying, confirm that the API sees real client IPs through the rewrite (see limitations).
 
 ## Measured results
 

@@ -1,4 +1,4 @@
-"""Vercel Python serverless entrypoint. Every path is rewritten here (see vercel.json)."""
+"""Vercel FastAPI entrypoint for the backend service."""
 
 from app.main import app
 
