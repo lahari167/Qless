@@ -12,17 +12,19 @@ import type { Session } from '../lib/types'
 function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle: ReactNode; children: ReactNode; footer: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex h-14 items-center px-5 sm:px-8">
-        <Link to="/" aria-label="QueueLess home">
-          <Logo />
-        </Link>
-      </header>
-      <main className="flex flex-1 items-start justify-center px-5 pt-[8vh] pb-16">
-        <div className="w-full max-w-[380px]">
-          <h1 className="text-xl font-semibold tracking-[-0.01em]">{title}</h1>
-          <p className="mt-1 text-[13px] text-ink-2">{subtitle}</p>
-          <div className="mt-7">{children}</div>
-          <p className="mt-6 text-[13px] text-ink-2">{footer}</p>
+      <main className="flex flex-1 items-center justify-center px-5 py-10">
+        <div className="w-full max-w-[400px]">
+          <div className="overflow-visible rounded-[14px] border border-line-strong bg-surface">
+            <div className="px-6 pb-5 pt-6">
+              <Link to="/" aria-label="QueueLess home">
+                <Logo />
+              </Link>
+              <h1 className="mt-5 text-xl font-semibold tracking-[-0.01em]">{title}</h1>
+              <p className="mt-1 text-[13px] text-ink-2">{subtitle}</p>
+            </div>
+            <div className="perforation px-6 py-6">{children}</div>
+          </div>
+          <p className="mt-6 text-center text-[13px] text-ink-2">{footer}</p>
         </div>
       </main>
     </div>

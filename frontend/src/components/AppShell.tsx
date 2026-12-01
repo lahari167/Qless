@@ -14,10 +14,8 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={clsx('inline-flex items-center gap-2 font-semibold tracking-[-0.02em] text-ink', className)}>
       <svg viewBox="0 0 32 32" className="size-6" aria-hidden>
-        <rect width="32" height="32" rx="7" fill="#111" />
-        <rect x="8" y="9" width="16" height="3" rx="1.5" fill="#fff" />
-        <rect x="8" y="14.5" width="11" height="3" rx="1.5" fill="#fff" opacity=".7" />
-        <rect x="8" y="20" width="6" height="3" rx="1.5" fill="#2DD4BF" />
+        <path fill="#0F766E" d="M3 7h26v6a3 3 0 0 0 0 6v6H3v-6a3 3 0 0 0 0-6z" />
+        <path stroke="#fff" strokeWidth="2" strokeDasharray="2.5 2.5" d="M21 8v16" />
       </svg>
       QueueLess
     </span>

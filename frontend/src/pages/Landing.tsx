@@ -22,39 +22,34 @@ function LiveDemoBoard() {
   })
   if (!boards.data?.length) return null
   return (
-    <div className="rounded-panel border border-line bg-surface">
-      <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
+    <div className="rounded-panel bg-ink text-left text-white">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 px-5 py-3">
         <p className="text-[13px] font-medium">{boards.data[0]!.q.organization_name}</p>
-        <span className="inline-flex items-center gap-1.5 text-[12px] text-ink-3">
-          <span className="size-1.5 animate-live rounded-full bg-accent" aria-hidden />
+        <span className="inline-flex items-center gap-1.5 text-[12px] text-white/60">
+          <span className="size-1.5 animate-live rounded-full bg-[#2dd4bf]" aria-hidden />
           Live demo data
         </span>
       </div>
-      <table className="w-full text-left text-sm">
-        <thead>
-          <tr className="border-b border-line text-[12px] text-ink-3">
-            <th className="px-4 py-2 font-medium">Queue</th>
-            <th className="px-2 py-2 font-medium">Serving</th>
-            <th className="px-2 py-2 text-right font-medium">Waiting</th>
-            <th className="px-4 py-2 text-right font-medium">Wait</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-line">
-          {boards.data.map(({ slug, q }) => (
-            <tr key={slug}>
-              <td className="px-4 py-3">
-                <Link to={`/q/${slug}`} className="font-medium hover:underline">{q.name}</Link>
-              </td>
-              <td className="px-2 py-3 font-mono text-[13px] tabular text-ink-2">
-                {q.now_serving.length ? q.now_serving.map((n) => n.code).join(' ') : '—'}
-              </td>
-              <td className="px-2 py-3 text-right font-mono tabular">{q.waiting}</td>
-              <td className="px-4 py-3 text-right text-[13px] text-ink-2">{q.status === 'open' ? formatEta(q.estimated_wait_seconds).replace('About ', '~') : 'Paused'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="border-t border-line px-4 py-2.5 text-[12px] text-ink-3">Open a queue to take a real token on your phone, then call it from the demo control room.</p>
+      <ul className="divide-y divide-white/15">
+        {boards.data.map(({ slug, q }) => (
+          <li key={slug}>
+            <Link to={`/q/${slug}`} className="grid gap-x-6 gap-y-2 px-5 py-5 transition-colors hover:bg-white/5 md:grid-cols-[200px_1fr_auto] md:items-center">
+              <span className="font-medium">{q.name}</span>
+              <span className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-3xl font-medium tracking-tight tabular text-[#5eead4] sm:text-4xl">
+                <span className="sr-only">Now serving</span>
+                {q.now_serving.length ? q.now_serving.map((n) => <span key={n.code} className="whitespace-nowrap">{n.code}</span>) : <span className="text-white/40">—</span>}
+              </span>
+              <span className="text-[13px] text-white/65 md:text-right">
+                <span className="font-mono text-white">{q.waiting}</span> waiting ·{' '}
+                {q.status === 'open' ? formatEta(q.estimated_wait_seconds) : 'Paused'}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="border-t border-white/15 px-5 py-3 text-[12px] text-white/60">
+        Open a queue to take a real token on your phone, then call it from the demo control room.
+      </p>
     </div>
   )
 }
@@ -85,29 +80,27 @@ export default function Landing() {
       </header>
 
       <main>
-        <section className="mx-auto grid max-w-[1120px] gap-12 px-5 pb-20 pt-12 sm:px-8 md:pt-20 lg:grid-cols-[minmax(0,1fr)_480px] lg:items-center">
-          <div>
-            <h1 className="max-w-xl text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-5xl">
-              Replace the waiting line with a token on their phone.
-            </h1>
-            <p className="mt-5 max-w-lg text-[17px] leading-7 text-ink-2">
-              QueueLess runs walk-in queues for clinics, college offices and service desks. Customers join by QR code and wait wherever they like. Your staff see who's next and call them in one tap.
-            </p>
-            <div className="mt-8 flex flex-wrap items-start gap-3">
-              <div><DemoButton size="lg" /></div>
-              <LinkButton to="/register" size="lg" variant="primary">Set up your queue</LinkButton>
-            </div>
-            <p className="mt-3 text-[13px] text-ink-3">The demo opens a seeded clinic with 30 days of history. No sign-up.</p>
+        <section className="mx-auto max-w-[920px] px-5 pb-20 pt-12 text-center sm:px-8 md:pt-20">
+          <h1 className="mx-auto max-w-2xl text-[40px] font-semibold leading-[1.08] tracking-[-0.03em] text-balance sm:text-[56px]">
+            Replace the waiting line with a token on their phone.
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-[17px] leading-7 text-ink-2">
+            QueueLess runs walk-in queues for clinics, college offices and service desks. Customers join by QR code and wait wherever they like. Your staff see who's next and call them in one tap.
+          </p>
+          <div className="mt-8 flex flex-wrap items-start justify-center gap-3">
+            <LinkButton to="/register" size="lg" variant="primary">Set up your queue</LinkButton>
+            <div><DemoButton size="lg" /></div>
           </div>
+          <p className="mb-12 mt-3 text-[13px] text-ink-3">The demo opens a seeded clinic with 30 days of history. No sign-up.</p>
           <LiveDemoBoard />
         </section>
 
         <section className="border-t border-line bg-surface">
           <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8">
             <h2 className="text-xl font-semibold tracking-[-0.01em]">How it works</h2>
-            <ol className="mt-8 grid gap-10 md:grid-cols-3">
+            <ol className="mt-8 grid rounded-panel border border-line-strong bg-canvas md:grid-cols-3">
               {STEPS.map((s) => (
-                <li key={s.title} className="border-t border-ink pt-4">
+                <li key={s.title} className="border-dashed border-line-strong p-6 max-md:[&+li]:border-t-2 md:[&+li]:border-l-2">
                   <h3 className="font-semibold">{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-6 text-ink-2">{s.body}</p>
                 </li>

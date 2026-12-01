@@ -152,7 +152,7 @@ export default function TokenTrack() {
       <section
         aria-live="assertive"
         aria-atomic="true"
-        className={clsx('mt-3 rounded-panel border px-5 py-6 transition-colors duration-300', panelTone)}
+        className={clsx('mt-3 rounded-[14px] border px-5 py-6 transition-colors duration-300', panelTone)}
       >
         <div key={t.status} className={clsx(t.status === 'called' && 'animate-called')}>
           <div className="flex items-start justify-between gap-3">
@@ -160,6 +160,7 @@ export default function TokenTrack() {
             {t.status === 'called' && <BellRing className="size-5 text-accent" aria-hidden />}
           </div>
           <p className="mt-1 font-mono text-[64px] font-semibold leading-none tracking-[-0.03em] tabular">{t.code}</p>
+          <div className="perforation -mx-5 mt-5" aria-hidden />
           <h1 className={clsx('mt-5 text-xl font-semibold tracking-[-0.01em]', t.status === 'called' && 'text-accent-ink')}>{headline}</h1>
           <p className="mt-1 text-[15px] leading-6 text-ink-2">{subline}</p>
         </div>

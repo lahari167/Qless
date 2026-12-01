@@ -74,6 +74,31 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Tear line of a paper ticket: dashed rule with a half-round notch cut into each edge. */
+.perforation {
+  position: relative;
+  border-top: 2px dashed var(--color-line-strong);
+}
+.perforation::before,
+.perforation::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-canvas);
+  border: 1px solid var(--color-line-strong);
+}
+.perforation::before {
+  left: -11px;
+  clip-path: inset(0 0 0 50%);
+}
+.perforation::after {
+  right: -11px;
+  clip-path: inset(0 50% 0 0);
+}
+
 @keyframes called-in {
   from {
     transform: scale(0.96);

@@ -2,6 +2,13 @@
 
 Mode: **Operate** for staff surfaces, **Read/Operate** for the customer token page, restrained **Persuade** for the landing page.
 
+## Identity
+
+World: **ticket hall**. A paper ticket (rounded stub, perforated tear line) is the
+brand shape: logo, sign-in form, customer token. The landing page shows a dark
+departure-style board of the tokens being served right now. Keep these; they are
+what separates QueueLess from a generic admin app.
+
 ## Principles
 
 - The interface is a tool used at a front desk, often on a tablet, often while talking to someone. Scan in one glance, act in one tap.
