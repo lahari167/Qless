@@ -119,7 +119,7 @@ export default function QueueControl() {
       <div aria-busy>
         <Skeleton className="h-6 w-56" />
         <Skeleton className="mt-2 h-4 w-40" />
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Panel title="Counters"><SkeletonRows rows={3} /></Panel>
           <Panel title="Waiting"><SkeletonRows rows={5} /></Panel>
         </div>
@@ -228,7 +228,7 @@ export default function QueueControl() {
         </div>
       </dl>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <Panel
           title="Counters"
           actions={manage && <Button size="sm" variant="ghost" icon={<SlidersHorizontal className="size-3.5" />} onClick={() => setDialog('counters')}>Manage</Button>}

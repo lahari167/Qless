@@ -104,7 +104,7 @@ export default function Dashboard() {
         </dl>
       </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <Panel
           title="Live queues"
           actions={<Link to="/app/queues" className="text-[13px] text-ink-2 hover:text-ink">Manage</Link>}

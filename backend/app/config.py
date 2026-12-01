@@ -26,6 +26,8 @@ class Settings(BaseSettings):
 
     # Rate limits: requests per window (seconds).
     rate_limit_enabled: bool = True
+    # Enable only behind a proxy that overwrites X-Real-IP / X-Forwarded-For (Vercel does).
+    trust_proxy_headers: bool = False
     rate_auth_per_min: int = 10
     rate_join_per_min: int = 6
     rate_public_read_per_min: int = 120

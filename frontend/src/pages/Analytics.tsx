@@ -106,7 +106,7 @@ export default function Analytics() {
             </Panel>
           ) : (
             <>
-              <div className="mt-6 grid gap-6 xl:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
                 <Panel title="Customers per day" bodyClassName="px-4 pb-4 pt-3">
                   {q.isPending ? (
                     <Skeleton className="h-[220px] w-full" />
@@ -167,7 +167,7 @@ export default function Analytics() {
                 </Panel>
               </div>
 
-              <div className="mt-6 grid gap-6 xl:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
                 <Panel title="By queue">
                   {q.isPending ? null : (
                     <div className="overflow-x-auto">

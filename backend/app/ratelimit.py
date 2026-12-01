@@ -17,13 +17,15 @@ from app.security import hash_identifier
 
 
 def client_ip(request: Request) -> str:
-    # Vercel and most proxies set these; the left-most X-Forwarded-For entry is the client.
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
-    real = request.headers.get("x-real-ip")
-    if real:
-        return real.strip()
+    # Forwarding headers are client-controlled unless a trusted proxy (e.g. Vercel's edge)
+    # overwrites them, so they are only honoured when TRUST_PROXY_HEADERS is enabled.
+    if get_settings().trust_proxy_headers:
+        real = request.headers.get("x-real-ip")
+        if real:
+            return real.strip()
+        forwarded = request.headers.get("x-forwarded-for")
+        if forwarded:
+            return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
 
 

@@ -7,10 +7,10 @@ Living log of implementation progress. Updated at the end of each phase.
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Environment inspection, repo skeleton, design system | Done |
-| 1 | Backend: models, migrations, auth, queues, counters, tokens, public API, analytics | In progress |
-| 2 | Backend tests: unit, integration, concurrency | Pending |
-| 3 | Frontend: design system, all 11 screens | Pending |
-| 4 | Playwright journeys + responsive screenshots | Pending |
+| 1 | Backend: models, migrations, auth, queues, counters, tokens, public API, analytics | Done |
+| 2 | Backend tests: unit, integration, concurrency | Done (49 passing) |
+| 3 | Frontend: design system, all 11 screens | Done |
+| 4 | Playwright journeys + responsive screenshots | Mostly done (see open items) |
 | 5 | Docker, Vercel config, README, final verification | Pending |
 
 ## Key decisions
@@ -31,3 +31,13 @@ Living log of implementation progress. Updated at the end of each phase.
 ## Log
 
 - 2026-12-01 — Phase 0 complete. Docker Desktop, Node 24, Python 3.13, uv available.
+- 2026-12-01 — Backend, tests, frontend done. Playwright: 4/4 journeys pass; screenshot suite 6/7
+  (mobile staff screens overflow horizontally, caught by stricter check).
+
+## Open items
+
+1. Mobile staff screen horizontal overflow (dashboard tables) — `e2e/screens.spec.ts` fails at mobile.
+2. Frontend Dockerfile + `frontend/vercel.json` (SPA fallback + `/api/*` rewrite to backend).
+3. README (architecture + ER diagram, API, setup, deploy, concurrency, measured results).
+4. Re-run full verification (ruff, mypy, pytest, tsc, lint, build, Playwright) and record results.
+5. Nothing has been pushed; no git remote is configured (another person will push).

@@ -291,7 +291,7 @@ export function PageHeader({ title, description, actions, back }: { title: React
 
 export function Panel({ title, actions, children, className, bodyClassName, id }: { title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; bodyClassName?: string; id?: string }) {
   return (
-    <section id={id} className={clsx('rounded-panel border border-line bg-surface', className)} aria-labelledby={title && id ? `${id}-title` : undefined}>
+    <section id={id} className={clsx('min-w-0 rounded-panel border border-line bg-surface', className)} aria-labelledby={title && id ? `${id}-title` : undefined}>
       {(title || actions) && (
         <div className="flex min-h-12 items-center justify-between gap-3 border-b border-line px-4 py-2">
           {title && <h2 id={id ? `${id}-title` : undefined} className="text-sm font-semibold">{title}</h2>}

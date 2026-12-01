@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate } from 'react-router-dom'
 import { Logo } from '../components/AppShell'
 import { Alert, Button, Field, Input, Select } from '../components/ui'
 import { api, ApiError } from '../lib/api'
 import { ORG_KIND_LABEL } from '../lib/format'
 import { useDocumentTitle } from '../lib/hooks'
-import { useSignOut } from '../lib/session'
+import { useSession, useSignOut } from '../lib/session'
 import type { Organization, OrgKind, QueueT, Session } from '../lib/types'
 
 const QUEUE_SUGGESTIONS: Record<OrgKind, { name: string; minutes: number; prefix: string }> = {
@@ -66,6 +66,11 @@ export default function Onboarding() {
       navigate('/app/queues', { replace: true })
     },
   })
+
+  // Already onboarded (e.g. revisiting /onboarding). While the create flow is finishing, the
+  // mutation navigates to the new control room itself, so don't race it with a redirect.
+  const { data: session } = useSession()
+  if (session?.organization && create.isIdle) return <Navigate to="/app" replace />
 
   const fields = create.error instanceof ApiError ? create.error.fieldErrors() : {}
   const orgExists = create.error instanceof ApiError && create.error.code === 'already_member'

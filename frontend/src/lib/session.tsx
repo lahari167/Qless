@@ -48,6 +48,5 @@ export function RequireAuth({ children, needsOrg = true }: { children: ReactNode
   if (isPending) return <FullPageSpinner label="Loading your workspace" />
   if (isError || !data) return <Navigate to="/login" replace state={{ from: location.pathname }} />
   if (needsOrg && !data.organization) return <Navigate to="/onboarding" replace />
-  if (!needsOrg && data.organization) return <Navigate to="/app" replace />
   return <>{children}</>
 }
